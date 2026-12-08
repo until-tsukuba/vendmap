@@ -198,15 +198,13 @@ export const load = (async ({ fetch, setHeaders, platform }): Promise<PointColle
 		}
 	}
 
-	// すべてのエンドポイントで失敗した場合は古いキャッシュ、なければ同梱データで表示を継続する
+	// すべてのエンドポイントで失敗した場合は、古いキャッシュ、なければ同梱の vm.json で表示を継続する。
+	// vm.json は scripts/update-vm.mjs (GitHub Actions) が定期的に更新する
+	setHeaders({ 'Cache-Control': 'public, max-age=300' });
 	if (cached) {
 		console.warn('Serving stale cache because all Overpass API requests failed');
-		setHeaders({ 'Cache-Control': 'public, max-age=300' });
 		return cached.data;
 	}
-	console.warn(
-		'Serving bundled vending-machine data because all Overpass API requests failed and no cache is available; data may be outdated'
-	);
-	setHeaders({ 'Cache-Control': 'public, max-age=300' });
+	console.warn('最新の自動販売機データの取得に失敗したため、参考データを表示します');
 	return vm as PointCollection;
 }) satisfies PageServerLoad;
