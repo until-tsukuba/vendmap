@@ -4,8 +4,9 @@
 		Popup,
 		NavigationControl,
 		GeolocateControl,
+		setWorkerUrl,
 		type LngLatLike,
-		type FilterSpecification
+		type FilterSpecification,
 	} from 'maplibre-gl';
 	import { isDarkmode, filter } from './store';
 	import { osm, dark } from '$lib/style';
@@ -18,6 +19,9 @@
 	import { onDestroy, onMount } from 'svelte';
 	import { browser } from '$app/environment';
 	import type GeoJSON from 'geojson';
+	import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+
+	setWorkerUrl(workerUrl)
 
 	interface Props {
 		here: LngLatLike;
