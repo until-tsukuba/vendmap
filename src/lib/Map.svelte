@@ -1,5 +1,12 @@
 <script lang="ts">
-	import maplibregl from 'maplibre-gl';
+	import {
+		Map as MapLibreMap,
+		Popup,
+		NavigationControl,
+		GeolocateControl,
+		type LngLatLike,
+		type FilterSpecification
+	} from 'maplibre-gl';
 	import { isDarkmode, filter } from './store';
 	import { osm, dark } from '$lib/style';
 	import 'maplibre-gl/dist/maplibre-gl.css';
@@ -10,19 +17,19 @@
 	import { darkmodeControl } from './darkmodeControl';
 	import { onDestroy, onMount } from 'svelte';
 	import { browser } from '$app/environment';
-	import type GeoJSON from '@types/geojson';
+	import type GeoJSON from 'geojson';
 
 	interface Props {
-		here: maplibregl.LngLatLike;
+		here: LngLatLike;
 		pointData: GeoJSON.FeatureCollection<GeoJSON.Point, Record<string, string>>;
 	}
 
 	const { here, pointData }: Props = $props();
 
-	let map = $state<maplibregl.Map | undefined>();
+	let map = $state<MapLibreMap | undefined>();
 	let mapElem = $state<HTMLDivElement | undefined>();
 
-	const setFilter = (map: maplibregl.Map, expr: maplibregl.FilterSpecification | null = null) => {
+	const setFilter = (map: MapLibreMap, expr: FilterSpecification | null = null) => {
 		map.setFilter(LAYER.CIRCLE, expr);
 		map.setFilter(LAYER.ICON, expr);
 		map.setFilter(LAYER.SYMBOL, expr);
@@ -37,7 +44,7 @@
 		return darkmode;
 	};
 
-	const setLayer = (map: maplibregl.Map) => {
+	const setLayer = (map: MapLibreMap) => {
 		map.addSource(SOURCE_ID, {
 			type: 'geojson',
 			data: pointData
@@ -105,7 +112,7 @@
 		if (browser) {
 			isDarkmode.set(loadDarkmodeState());
 		}
-		map = new maplibregl.Map({
+		map = new MapLibreMap({
 			container: mapElem,
 			style: $isDarkmode ? dark : osm,
 			center: here,
@@ -123,14 +130,14 @@
 				map?.addImage(VENDING.ICE_CREAM.icon.id, img.data, { sdf: true });
 			});
 			map.addControl(
-				new maplibregl.GeolocateControl({
+				new GeolocateControl({
 					positionOptions: {
 						enableHighAccuracy: true
 					},
 					trackUserLocation: true
 				})
 			);
-			map.addControl(new maplibregl.NavigationControl());
+			map.addControl(new NavigationControl());
 			map.addControl(new darkmodeControl());
 			setLayer(map);
 			setFilter(map, $filter);
@@ -140,7 +147,7 @@
 			if (typeof e.features === 'undefined') return;
 			const feature = e.features[0];
 			const vm = new VendingMachine(feature);
-			new maplibregl.Popup().setLngLat(vm.getPosition()).setHTML(vm.generatePopupText()).addTo(map);
+			new Popup().setLngLat(vm.getPosition()).setHTML(vm.generatePopupText()).addTo(map);
 		});
 	});
 	const filterUnsubscriber = filter.subscribe(

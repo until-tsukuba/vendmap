@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { VENDING } from './const';
-	import maplibregl from 'maplibre-gl';
+	import type { FilterSpecification } from 'maplibre-gl';
 	import { vendingFilter } from './store';
 
 	let vending = $state('');
 
 	$effect(() => {
 		if (vending !== '') {
-			vendingFilter.set(['==', ['get', 'vending'], vending] as maplibregl.FilterSpecification);
+			vendingFilter.set(['==', ['get', 'vending'], vending] as FilterSpecification);
 		} else {
 			vendingFilter.set(null);
 		}
