@@ -1,4 +1,4 @@
-import ml from 'maplibre-gl';
+import { LngLat, type MapGeoJSONFeature } from 'maplibre-gl';
 
 interface VendingMachineAsObject {
 	tags: object;
@@ -11,13 +11,13 @@ export class VendingMachine {
 	public lat: number;
 	public lng: number;
 
-	constructor(elem: ml.MapGeoJSONFeature) {
+	constructor(elem: MapGeoJSONFeature) {
 		this.tags = new Map(Object.entries(elem.properties));
 		if (elem.geometry.type === 'Point') [this.lng, this.lat] = elem.geometry.coordinates;
 	}
 
-	getPosition(): ml.LngLat {
-		return new ml.LngLat(this.lng, this.lat);
+	getPosition(): LngLat {
+		return new LngLat(this.lng, this.lat);
 	}
 
 	getPaymentsType(): string[] {

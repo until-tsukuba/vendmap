@@ -1,6 +1,6 @@
 import { derived, writable } from 'svelte/store';
-import maplibregl from 'maplibre-gl';
+import type { FilterSpecification } from 'maplibre-gl';
 
 export const isDarkmode = writable(false);
-export const vendingFilter = writable<maplibregl.FilterSpecification | null>(null);
+export const vendingFilter = writable<FilterSpecification | null>(null);
 export const filter = derived(vendingFilter, ($vendingFilter) => $vendingFilter);

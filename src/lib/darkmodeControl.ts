@@ -1,9 +1,9 @@
-import maplibregl from 'maplibre-gl';
+import { type IControl, Map as MapLibreMap, type ControlPosition } from 'maplibre-gl';
 import DarkmodeControl from './DarkmodeControl.svelte';
 import { mount, unmount } from 'svelte';
 
-export class darkmodeControl implements maplibregl.IControl {
-	_map: maplibregl.Map | undefined;
+export class darkmodeControl implements IControl {
+	_map: MapLibreMap | undefined;
 	_container: HTMLDivElement;
 	_app: Record<string, any> | undefined;
 
@@ -15,7 +15,7 @@ export class darkmodeControl implements maplibregl.IControl {
 		});
 	}
 
-	onAdd(map: maplibregl.Map): HTMLElement {
+	onAdd(map: MapLibreMap): HTMLElement {
 		this._map = map;
 		return this._container;
 	}
@@ -27,7 +27,7 @@ export class darkmodeControl implements maplibregl.IControl {
 		this._map = undefined;
 	}
 
-	getDefaultPosition(): maplibregl.ControlPosition {
+	getDefaultPosition(): ControlPosition {
 		return 'top-right';
 	}
 }
